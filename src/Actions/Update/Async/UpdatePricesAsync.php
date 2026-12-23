@@ -9,6 +9,7 @@ use JustBetter\MagentoPrices\Contracts\Update\Async\UpdatesBasePricesAsync;
 use JustBetter\MagentoPrices\Contracts\Update\Async\UpdatesPricesAsync;
 use JustBetter\MagentoPrices\Contracts\Update\Async\UpdatesSpecialPricesAsync;
 use JustBetter\MagentoPrices\Contracts\Update\Async\UpdatesTierPricesAsync;
+use JustBetter\MagentoPrices\Models\Price;
 
 class UpdatePricesAsync implements UpdatesPricesAsync
 {
@@ -23,6 +24,13 @@ class UpdatePricesAsync implements UpdatesPricesAsync
         $this->basePrice->update($prices);
         $this->tierPrice->update($prices);
         $this->specialPrice->update($prices);
+
+        $prices
+            ->filter(fn (Price $price): bool => blank($price->base_prices) && blank($price->tier_prices) && blank($price->special_prices))
+            ->each(fn (Price $price): int => Price::query()
+                ->whereKey($price->id)
+                ->where('updated_at', '<=', $price->updated_at)
+                ->update(['update' => false]));
     }
 
     public static function bind(): void
