@@ -1,6 +1,14 @@
 # Changelog 
 
-[Unreleased changes](https://github.com/justbetter/laravel-magento-prices/compare/2.6.1...main)
+[Unreleased changes](https://github.com/justbetter/laravel-magento-prices/compare/2.6.2...main)
+## [2.6.2](https://github.com/justbetter/laravel-magento-prices/releases/tag/2.6.2) - 2026-12-23
+
+### What's Changed
+* Handle empty prices when async updates are enabled by @VincentBean in https://github.com/justbetter/laravel-magento-prices/pull/45
+
+
+**Full Changelog**: https://github.com/justbetter/laravel-magento-prices/compare/2.6.1...2.6.2
+
 ## [2.6.1](https://github.com/justbetter/laravel-magento-prices/releases/tag/2.6.1) - 2026-10-12
 
 ### What's Changed
