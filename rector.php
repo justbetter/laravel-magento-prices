@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodingStyle\Rector\PostInc\PostIncDecToPreIncDecRector;
 use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
@@ -11,9 +10,6 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withPhpSets()
-    ->withSkip([
-        PostIncDecToPreIncDecRector::class,
-    ])
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
